@@ -46,7 +46,7 @@
                     <MudNumericField @bind-Value="student.Age" Required="true" Class="mt-3" Label="Age" Variant="Variant.Text" Min="0" Max="99"
                                      For="@(() => student.Age)" />
                     <MudDatePicker PickerVariant="PickerVariant.Dialog" Label="Date of Birth" Required="true" Class="mt-3"
-                                   DateFormat="dd/MM/yyyy" @bind-Date="date" />
+                                   DateFormat="dd/MM/yyyy" @bind-Date="Date" />
                     <MudTextField T="string" Label="Address" Variant="Variant.Text" @bind-Value="student.Address" Lines="3" Class="mt-3" />
                     <MudSelect T="Gender" Label="Gender" AnchorOrigin="Origin.BottomCenter" @bind-Value="student.Gender" Class="mt-3">
                         @foreach (Gender gen in Enum.GetValues(typeof(Gender)))
@@ -91,7 +91,21 @@
     private bool ShowErrors;
     private IEnumerable<string> Errors;
     private string headerText = "Add Student";
-    DateTime? date = DateTime.Today;
+    private DateTime? date = DateTime.Today;
+    private DateTime? Date
+    {
+        get => date;
+        set
+        {
+            date = value;
+
+            if (value.HasValue)
+            {
+                student.Age = CalculateAge(value.Value);
+                student.DateOfBrith = value.Value;
+            }
+        }
+    }
 
 
     [Parameter]
@@ -188,5 +202,24 @@
         //fileContent = new StreamContent(e.File.OpenReadStream(maxFileSize));
         //fileContent.Headers.ContentType = new MediaTypeHeaderValue(e.File.ContentType);
         //fileName = e.File.Name;
+    }
+
+    private void OnDateChanged(DateTime? newDate)
+    {
+        if (newDate.HasValue)
+        {
+            date = newDate;
+            student.Age = CalculateAge(newDate.Value);
+        }
+    }
+    private int CalculateAge(DateTime dateOfBirth)
+    {
+        var today = DateTime.Today;
+        var age = today.Year - dateOfBirth.Year;
+
+        if (dateOfBirth.Date > today.AddYears(-age))
+            age--;
+
+        return age;
     }
 }
