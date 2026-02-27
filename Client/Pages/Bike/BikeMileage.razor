@@ -1,0 +1,60 @@
+﻿@page "/bikemileage"
+
+@using System.ComponentModel.DataAnnotations
+@using MudBlazor
+
+@inject ISnackbar snackBar
+
+<MudPaper Class="pa-6 mx-auto mt-6" Style="max-width:500px">
+
+    <MudText Typo="Typo.h5" Class="mb-4">
+        🚲 Bike Mileage Calculator
+    </MudText>
+
+    <EditForm Model="@model" OnValidSubmit="CalculateMileage">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <MudNumericField T="double"
+                         Label="Distance Travelled (km)"
+                         Required="true"
+                         @bind-Value="model.Distance"
+                         Class="mb-3" />
+
+        <MudNumericField T="double"
+                         Label="Fuel Used (liters)"
+                         Required="true"
+                         @bind-Value="model.FuelUsed"
+                         Class="mb-3" />
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   ButtonType="ButtonType.Submit"
+                   FullWidth="true">
+            Calculate Mileage
+        </MudButton>
+    </EditForm>
+
+    @if (showResult)
+    {
+        <MudAlert Severity="Severity.Success" Class="mt-4">
+            Mileage: <b>@model.Mileage.ToString("0.00") km/l</b>
+        </MudAlert>
+    }
+
+</MudPaper>
+
+@code {
+
+    private BikeMileageModel model = new();
+    private bool showResult = false;
+
+    private void CalculateMileage()
+    {
+        showResult = true;
+
+        snackBar.Add(
+            $"Mileage calculated: {model.Mileage:0.00} km/l",
+            Severity.Success);
+    }
+}

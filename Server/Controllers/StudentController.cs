@@ -57,16 +57,12 @@ namespace MudBlazorUICRUDApp.Server.Controllers
                 {
                     return BadRequest("No Input");
                 }
-                // Get the offset from current time in UTC time
                 DateTimeOffset dto = new DateTimeOffset(DateTime.UtcNow);
-                // Get the unix timestamp in seconds
                 string unixTime = dto.ToUnixTimeSeconds().ToString();
 
-                //Upload File
                 if (!string.IsNullOrEmpty(student.FileName))
                 {
                     student.FileName = unixTime + "_" + student.FileName;
-                    //If we want to create wwwroot folder in Server project
                     if (string.IsNullOrWhiteSpace(_env.WebRootPath))
                     {
                         _env.WebRootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
@@ -99,23 +95,18 @@ namespace MudBlazorUICRUDApp.Server.Controllers
                 {
                     return BadRequest("No Input");
                 }
-                // Get the offset from current time in UTC time
                 DateTimeOffset dto = new DateTimeOffset(DateTime.UtcNow);
-                // Get the unix timestamp in seconds
                 string unixTime = dto.ToUnixTimeSeconds().ToString();
 
                 var stu = await _studentRepository.GetStudent(student.StudentID);
 
-                //Upload File
                 if (!string.IsNullOrEmpty(student.FileName))
                 {
-                    //If we want to create wwwroot folder in Server project
                     if (string.IsNullOrWhiteSpace(_env.WebRootPath))
                     {
                         _env.WebRootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
                     }
 
-                    //Delete File
                     if (!string.IsNullOrEmpty(stu.PhotoPath))
                     {
                         var pathDel = Path.Combine(_env.WebRootPath, stu.PhotoPath);
@@ -153,10 +144,8 @@ namespace MudBlazorUICRUDApp.Server.Controllers
             {
                 var stu = await _studentRepository.GetStudent(id);
 
-                //Delete File
                 if(stu != null && !string.IsNullOrEmpty(stu.PhotoPath))
                 {
-                    //If we want to create wwwroot folder in Server project
                     if (string.IsNullOrWhiteSpace(_env.WebRootPath))
                     {
                         _env.WebRootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
@@ -178,39 +167,5 @@ namespace MudBlazorUICRUDApp.Server.Controllers
                 return BadRequest(ex.Message);
             }
         }
-
-        //[HttpPost]
-        //[Route("UploadStudentImage")]
-        //public ActionResult<UploadResult> UploadStudentImage(IFormFile file)
-        //{
-        //    var UploadResult = new UploadResult();
-        //    string fileName = file.FileName;
-        //    var path = Path.Combine(_env.ContentRootPath, "images", fileName);
-
-        //    using FileStream fs = new(path, FileMode.Create);
-        //    file.CopyTo(fs);
-
-        //    UploadResult.UploadFilePath = Path.Combine("images", fileName);
-
-        //    return Ok(UploadResult);
-        //}
-
-        //[HttpPost]
-        //[Route("DeleteStudentImage")]
-        //public ActionResult<UploadResult> DeleteStudentImage([FromBody] string fileName)
-        //{
-        //    var UploadResult = new UploadResult();
-
-        //    var path = Path.Combine(_env.ContentRootPath, fileName);
-
-        //    if (System.IO.File.Exists(path))
-        //    {
-        //        System.IO.File.Delete(path);
-        //    }
-
-        //    UploadResult.UploadFilePath = "";
-
-        //    return Ok(UploadResult);
-        //}
     }
 }

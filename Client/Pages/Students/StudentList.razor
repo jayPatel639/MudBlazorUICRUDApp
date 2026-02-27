@@ -92,7 +92,6 @@
         if (flag == true)
         {
             isVisible = true;
-            //await StudentService.DeleteStudentImage(student.PhotoPath);
             var result = await StudentService.DeleteStudent(student.StudentID);
             isVisible = false;
 
